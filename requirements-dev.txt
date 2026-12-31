@@ -1,0 +1,3 @@
+-r requirements_lambda.txt
+boto3
+pytest

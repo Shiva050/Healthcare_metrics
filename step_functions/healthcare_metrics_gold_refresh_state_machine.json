@@ -13,7 +13,7 @@
               "Resource": "arn:aws:states:::aws-sdk:redshiftdata:executeStatement",
               "Parameters": {
                 "WorkgroupName": "default-workgroup",
-                "SecretArn": "arn:aws:secretsmanager:us-east-1:995679261492:secret:redshift!default-namespace-admin-gONVpo",
+                "SecretArn": "arn:aws:secretsmanager:us-east-1:123456789012:secret:redshift!default-namespace-admin-XXXXXX",
                 "Database": "healthcare_metrics",
                 "Sql": "CALL gold.sp_refresh_gold_dim_provider()"
               },
@@ -92,7 +92,7 @@
               "Resource": "arn:aws:states:::aws-sdk:redshiftdata:executeStatement",
               "Parameters": {
                 "WorkgroupName": "default-workgroup",
-                "SecretArn": "arn:aws:secretsmanager:us-east-1:995679261492:secret:redshift!default-namespace-admin-gONVpo",
+                "SecretArn": "arn:aws:secretsmanager:us-east-1:123456789012:secret:redshift!default-namespace-admin-XXXXXX",
                 "Database": "healthcare_metrics",
                 "Sql": "CALL gold.sp_refresh_gold_dim_provider()"
               },
@@ -157,7 +157,7 @@
               "Type": "Task",
               "Resource": "arn:aws:states:::sqs:sendMessage",
               "Parameters": {
-                "QueueUrl": "https://sqs.us-east-1.amazonaws.com/995679261492/health_care_metrics_gold_processing_DLQ",
+                "QueueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/health_care_metrics_gold_processing_DLQ",
                 "MessageAttributes": {
                   "error_type": {
                     "DataType": "String",
@@ -184,7 +184,7 @@
               "Resource": "arn:aws:states:::aws-sdk:redshiftdata:executeStatement",
               "Parameters": {
                 "WorkgroupName": "default-workgroup",
-                "SecretArn": "arn:aws:secretsmanager:us-east-1:995679261492:secret:redshift!default-namespace-admin-gONVpo",
+                "SecretArn": "arn:aws:secretsmanager:us-east-1:123456789012:secret:redshift!default-namespace-admin-XXXXXX",
                 "Database": "healthcare_metrics",
                 "Sql": "CALL gold.sp_refresh_gold_fact_daily_staffing_metrics()"
               },
@@ -263,7 +263,7 @@
               "Resource": "arn:aws:states:::aws-sdk:redshiftdata:executeStatement",
               "Parameters": {
                 "WorkgroupName": "default-workgroup",
-                "SecretArn": "arn:aws:secretsmanager:us-east-1:995679261492:secret:redshift!default-namespace-admin-gONVpo",
+                "SecretArn": "arn:aws:secretsmanager:us-east-1:123456789012:secret:redshift!default-namespace-admin-XXXXXX",
                 "Database": "healthcare_metrics",
                 "Sql": "CALL gold.sp_refresh_gold_fact_daily_staffing_metrics()"
               },
@@ -328,7 +328,7 @@
               "Type": "Task",
               "Resource": "arn:aws:states:::sqs:sendMessage",
               "Parameters": {
-                "QueueUrl": "https://sqs.us-east-1.amazonaws.com/995679261492/health_care_metrics_gold_processing_DLQ",
+                "QueueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/health_care_metrics_gold_processing_DLQ",
                 "MessageAttributes": {
                   "error_type": {
                     "DataType": "String",

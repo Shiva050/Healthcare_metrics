@@ -20,7 +20,7 @@ LANGUAGE plpgsql
 AS $$
 DECLARE
     v_s3_uri   VARCHAR(1280);
-    v_iam_role VARCHAR(512) := 'arn:aws:iam::995679261492:role/service-role/AmazonRedshift-CommandsAccessRole-20260706T161330';
+    v_iam_role VARCHAR(512) := 'arn:aws:iam::123456789012:role/service-role/AmazonRedshift-CommandsAccessRole';
     v_sql      VARCHAR(65535);
 BEGIN
     v_s3_uri := 's3://health-care-metrics-prj-bronze/' || p_s3_key;
