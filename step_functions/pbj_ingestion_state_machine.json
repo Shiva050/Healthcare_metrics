@@ -7,7 +7,7 @@
       "Type": "Task",
       "Resource": "arn:aws:states:::lambda:invoke",
       "Parameters": {
-        "FunctionName": "arn:aws:lambda:us-east-1:995679261492:function:healthcare-gdrive-to-s3",
+        "FunctionName": "arn:aws:lambda:us-east-1:123456789012:function:healthcare-gdrive-to-s3",
         "Payload.$": "$"
       },
       "ResultSelector": {
@@ -57,7 +57,7 @@
             "Resource": "arn:aws:states:::aws-sdk:redshiftdata:executeStatement",
             "Parameters": {
               "WorkgroupName": "default-workgroup",
-              "SecretArn": "arn:aws:secretsmanager:us-east-1:995679261492:secret:redshift!default-namespace-admin-gONVpo",
+              "SecretArn": "arn:aws:secretsmanager:us-east-1:123456789012:secret:redshift!default-namespace-admin-XXXXXX",
               "Database":      "healthcare_metrics",
               "Sql":           "TRUNCATE TABLE staging.pbj_daily_nurse_staffing_stg"
             },
@@ -141,7 +141,7 @@
             "Type": "Task",
             "Resource": "arn:aws:states:::sqs:sendMessage",
             "Parameters": {
-              "QueueUrl": "https://sqs.us-east-1.amazonaws.com/995679261492/health_care_metrics_silver_processing_DLQ",
+              "QueueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/health_care_metrics_silver_processing_DLQ",
               "MessageAttributes": {
                 "error_type": { "DataType": "String", "StringValue": "TRUNCATE_FAILED" },
                 "file_name":  { "DataType": "String", "StringValue.$": "$.file" }
@@ -165,7 +165,7 @@
             "Resource": "arn:aws:states:::aws-sdk:redshiftdata:executeStatement",
             "Parameters": {
               "WorkgroupName": "default-workgroup",
-              "SecretArn": "arn:aws:secretsmanager:us-east-1:995679261492:secret:redshift!default-namespace-admin-gONVpo",
+              "SecretArn": "arn:aws:secretsmanager:us-east-1:123456789012:secret:redshift!default-namespace-admin-XXXXXX",
               "Database":      "healthcare_metrics",
               "Sql": "CALL staging.sp_copy_pbj_staffing(:s3_key)",
               "Parameters": [
@@ -244,7 +244,7 @@
             "Type": "Task",
             "Resource": "arn:aws:states:::sqs:sendMessage",
             "Parameters": {
-              "QueueUrl": "https://sqs.us-east-1.amazonaws.com/995679261492/health_care_metrics_silver_processing_DLQ",
+              "QueueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/health_care_metrics_silver_processing_DLQ",
               "MessageAttributes": {
                 "error_type": { "DataType": "String", "StringValue": "COPY_FAILED" },
                 "file_name":  { "DataType": "String", "StringValue.$": "$.file" }
@@ -268,7 +268,7 @@
             "Resource": "arn:aws:states:::aws-sdk:redshiftdata:executeStatement",
             "Parameters": {
               "WorkgroupName": "default-workgroup",
-              "SecretArn": "arn:aws:secretsmanager:us-east-1:995679261492:secret:redshift!default-namespace-admin-gONVpo",
+              "SecretArn": "arn:aws:secretsmanager:us-east-1:123456789012:secret:redshift!default-namespace-admin-XXXXXX",
               "Database":      "healthcare_metrics",
               "Sql": "CALL silver.sp_merge_pbj_staffing(:s3_key, :modified_at, :md5)",
               "Parameters": [
@@ -346,7 +346,7 @@
             "Resource": "arn:aws:states:::aws-sdk:redshiftdata:executeStatement",
             "Parameters": {
               "WorkgroupName": "default-workgroup",
-              "SecretArn": "arn:aws:secretsmanager:us-east-1:995679261492:secret:redshift!default-namespace-admin-gONVpo",
+              "SecretArn": "arn:aws:secretsmanager:us-east-1:123456789012:secret:redshift!default-namespace-admin-XXXXXX",
               "Database":      "healthcare_metrics",
               "Sql": "CALL silver.sp_merge_pbj_staffing(:s3_key, :modified_at, :md5)",
               "Parameters": [
@@ -435,7 +435,7 @@
             "Type": "Task",
             "Resource": "arn:aws:states:::sqs:sendMessage",
             "Parameters": {
-              "QueueUrl": "https://sqs.us-east-1.amazonaws.com/995679261492/health_care_metrics_silver_processing_DLQ",
+              "QueueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/health_care_metrics_silver_processing_DLQ",
               "MessageAttributes": {
                 "error_type": { "DataType": "String", "StringValue": "MERGE_FAILED" },
                 "file_name":  { "DataType": "String", "StringValue.$": "$.file" }
@@ -478,7 +478,7 @@
             "Resource": "arn:aws:states:::aws-sdk:redshiftdata:executeStatement",
             "Parameters": {
               "WorkgroupName": "default-workgroup",
-              "SecretArn": "arn:aws:secretsmanager:us-east-1:995679261492:secret:redshift!default-namespace-admin-gONVpo",
+              "SecretArn": "arn:aws:secretsmanager:us-east-1:123456789012:secret:redshift!default-namespace-admin-XXXXXX",
               "Database":      "healthcare_metrics",
               "Sql":           "TRUNCATE TABLE staging.pbj_daily_nurse_staffing_stg"
             },

@@ -34,10 +34,7 @@ except Exception:  # allow importing outside a Streamlit runtime (e.g. smoke tes
 REGION = _cfg("AWS_REGION", "us-east-1")
 WORKGROUP = _cfg("REDSHIFT_WORKGROUP", "default-workgroup")
 DATABASE = _cfg("REDSHIFT_DATABASE", "healthcare_metrics")
-SECRET_ARN = _cfg(
-    "REDSHIFT_SECRET_ARN",
-    "arn:aws:secretsmanager:us-east-1:995679261492:secret:redshift!default-namespace-admin-gONVpo",
-)
+SECRET_ARN = _cfg("REDSHIFT_SECRET_ARN", "")  # required: your workgroup's secret
 
 _POLL_SECONDS = 0.4
 _NUMERIC_TYPES = {

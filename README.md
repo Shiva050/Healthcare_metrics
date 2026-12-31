@@ -313,6 +313,10 @@ See [`streamlit_app/README.md`](streamlit_app/README.md) for run instructions.
 
 ## Running it
 
+The ARNs and queue URLs in `redshift/stored_procs/` and `step_functions/` use a
+placeholder account ID (`123456789012`), role name and secret suffix. Replace
+them with your own before deploying.
+
 - **Redshift objects** — apply `redshift/ddl/*.sql` (numbered in order), then
   `redshift/stored_procs/*.sql`.
 - **Lambda** — package with `requirements_lambda.txt`; fill the placeholder
@@ -324,4 +328,8 @@ See [`streamlit_app/README.md`](streamlit_app/README.md) for run instructions.
 - **Dashboard** — see [`streamlit_app/README.md`](streamlit_app/README.md).
 ```bash
 cd streamlit_app && pip install -r requirements.txt && streamlit run app.py
+```
+- **Tests** (no AWS or Google access needed):
+```bash
+pip install -r requirements-dev.txt && pytest tests/ -v
 ```
